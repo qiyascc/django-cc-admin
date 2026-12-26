@@ -7,7 +7,7 @@
 [![Docs](https://readthedocs.org/projects/django-cc-admin/badge/?version=latest)](https://django-cc-admin.readthedocs.io/en/latest/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-A new skin and a set of tools for the Django admin. It replaces the default look with one of sixteen themes, builds the dashboard from your settings, and updates lists, dashboards and badges live without a page reload. It adds realtime notifications with popups, sounds, desktop and push notifications, a command palette, keyboard shortcuts you can rebind, a GitHub style activity page for your team, better filters, row and page actions, CSV and JSON export, and a lot of small things the stock admin never had.
+A new skin and a set of tools for the Django admin. It replaces the default look with one of seventeen themes, builds the dashboard from your settings, and updates lists, dashboards and badges live without a page reload. It adds realtime notifications with popups, sounds, desktop and push notifications, a command palette, keyboard shortcuts you can rebind, a GitHub style activity page for your team, better filters, row and page actions, CSV and JSON export, and a lot of small things the stock admin never had.
 
 Your existing `ModelAdmin` classes keep working. Swap in `cc_admin.admin.ModelAdmin` only where you want the extra features.
 
@@ -64,6 +64,7 @@ pip install "django-cc-admin[push]"   # Web Push to phones and closed browsers
 | `classic` | sidebar | light | A desktop from 1995 |
 | `volt` | sidebar | dark | Smoked glass, muted tiles, lime buttons |
 | `cc` | sidebar | dark, light | Ink and ice blue, from qiyas.cc |
+| `orchid` | sidebar | light, dark | White cards on soft grey, violet gradient buttons, Montserrat |
 
 Every user can pick a theme, mode (auto, light, dark) and density (compact, default, roomy) from the user menu or by pressing `t`. The choice is kept in a cookie, so the page renders in the right theme with no flash. Turn the switcher off with `THEME_SWITCHER: False` to force one theme for everybody.
 
@@ -83,6 +84,7 @@ Each picture shows the dashboard, the order list and a product form.
 | **Mono** ![](https://raw.githubusercontent.com/qiyascc/django-cc-admin/main/docs/screenshots/mono-light.jpg) | **Rose** ![](https://raw.githubusercontent.com/qiyascc/django-cc-admin/main/docs/screenshots/rose-light.jpg) |
 | **Ocean** ![](https://raw.githubusercontent.com/qiyascc/django-cc-admin/main/docs/screenshots/ocean-light.jpg) | **Classic** ![](https://raw.githubusercontent.com/qiyascc/django-cc-admin/main/docs/screenshots/classic-light.jpg) |
 | **CC** ![](https://raw.githubusercontent.com/qiyascc/django-cc-admin/main/docs/screenshots/cc-dark.jpg) | **Volt** ![](https://raw.githubusercontent.com/qiyascc/django-cc-admin/main/docs/screenshots/volt-dark.jpg) |
+| **Orchid** ![](https://raw.githubusercontent.com/qiyascc/django-cc-admin/main/docs/screenshots/orchid-light.jpg) | **Orchid, dark** ![](https://raw.githubusercontent.com/qiyascc/django-cc-admin/main/docs/screenshots/orchid-dark.jpg) |
 
 ## Settings
 

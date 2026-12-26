@@ -338,6 +338,12 @@ class BoardAndForecastTest(TestCase):
     def setUp(self):
         self.client.force_login(self.user)
 
+    def pending(self):
+        order = Order.objects.order_by("pk").first()
+        Order.objects.filter(pk=order.pk).update(status="pending")
+        order.refresh_from_db()
+        return order
+
     def test_board_groups_orders_by_status(self):
         response = self.client.get(reverse("admin:shop_order_cc_board"))
         self.assertEqual(response.status_code, 200)
@@ -357,7 +363,7 @@ class BoardAndForecastTest(TestCase):
         self.assertEqual(cols["paid"], Order.objects.filter(status="paid").count())
 
     def test_move_changes_the_field_and_logs_it(self):
-        order = Order.objects.filter(status="pending").first()
+        order = self.pending()
         response = self.client.post(reverse("admin:shop_order_cc_board_move"), {"pk": order.pk, "value": "paid"})
         self.assertEqual(response.status_code, 200)
         data = response.json()
@@ -385,7 +391,7 @@ class BoardAndForecastTest(TestCase):
         response = self.client.get(reverse("admin:shop_order_cc_board"))
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, "data-can-move")
-        order = Order.objects.filter(status="pending").first()
+        order = self.pending()
         response = self.client.post(reverse("admin:shop_order_cc_board_move"), {"pk": order.pk, "value": "paid"})
         self.assertEqual(response.status_code, 403)
         order.refresh_from_db()
@@ -406,3 +412,36 @@ class BoardAndForecastTest(TestCase):
         self.assertIn("cc-chart-target", html)
         self.assertIn('class="cc-bar is-hi" data-i="1"', html)
         self.assertIn("cc-legend-target", html)
+
+
+class AppGroupsTest(TestCase):
+    GROUP = {"title": "Everything", "key": "all", "apps": ["shop", "auth"], "compact": True, "collapsed": True}
+
+    def setUp(self):
+        self.client.force_login(get_user_model().objects.create_superuser("boss", "boss@example.com", "pass"))
+
+    def page(self, name, **group):
+        with override_settings(CC_ADMIN={"SIDEBAR": {"app_groups": [{**self.GROUP, **group}]}}):
+            return self.client.get(reverse(name))
+
+    def test_compact_group_has_one_row_per_app(self):
+        page = self.page("admin:index")
+        self.assertContains(page, 'data-group="all" data-folded')
+        self.assertNotContains(page, 'data-group="shop"')
+        self.assertNotContains(page, 'data-group="auth"')
+
+    def test_group_opens_and_shows_model_tabs_on_its_pages(self):
+        page = self.page("admin:auth_group_changelist")
+        self.assertContains(page, 'is-active" data-group="all"')
+        self.assertContains(page, "cc-tabs-page")
+        self.assertContains(page, reverse("admin:auth_user_changelist"))
+
+    def test_full_group_lists_models(self):
+        page = self.page("admin:index", compact=False, collapsed=False)
+        self.assertContains(page, 'data-key="auth.group"')
+        self.assertNotContains(page, "data-folded")
+
+    def test_permission_hides_the_group_and_its_apps(self):
+        page = self.page("admin:index", permission=lambda request: False)
+        self.assertNotContains(page, 'data-group="all"')
+        self.assertNotContains(page, 'data-group="shop"')

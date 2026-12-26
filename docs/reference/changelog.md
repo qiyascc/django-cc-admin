@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+Released on 2026-12-26.
+
+- Orchid, a light and dark theme with white cards on soft grey, violet to pink gradient buttons, tall menu rows and pill tabs. Montserrat joins the bundled fonts, with Cyrillic.
+- `SIDEBAR["app_groups"]` merges several apps under one heading, with one row per app and folded by default if you like.
+- The login page shows `SITE_SYMBOL` in the brand mark.
+- "View all" on dashboard cards can be translated.
+- Fixed: date and time fields collapsed in narrow columns when the browser and the server are in different time zones, wide inlines stretched forms on phones, and the closed menu cast a shadow on small screens.
+
 ## 0.2.1
 
 Released on 2026-11-25.
