@@ -846,7 +846,7 @@ html.cc .cc-content .cc-search-box input[type=search] { all: unset; flex: 1; min
 .cc-form-layout.has-aside { grid-template-columns: minmax(0, 1fr) 320px; }
 .cc-form-aside { position: sticky; top: calc(var(--cc-top-h) + 12px); display: grid; gap: var(--cc-gap); }
 .cc-form-main { display: grid; gap: var(--cc-gap); min-width: 0; }
-.cc-tab-panel, [data-tab-panel-extra] { display: grid; gap: var(--cc-gap); }
+.cc-tab-panel, [data-tab-panel-extra] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cc-gap); }
 .cc-tabbed .cc-tab-panel:not(.is-active), .cc-tabbed [data-tab-panel-extra]:not(.is-active) { display: none; }
 .cc-fieldset { margin: 0; min-width: 0; padding: 0; background: var(--cc-surface); border: var(--cc-border-w) solid var(--cc-border); border-radius: var(--cc-radius-lg); box-shadow: var(--cc-card-shadow); backdrop-filter: var(--cc-glass); -webkit-backdrop-filter: var(--cc-glass); }
 .cc-fieldset-head { display: flex; align-items: center; gap: 10px; padding: 16px 22px 0; }
@@ -942,6 +942,7 @@ html.cc .cc-content input[type=file]::file-selector-button { font: inherit; font
 .cc-field p.url a { word-break: break-all; }
 .cc-field p.datetime { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; margin: 0; color: var(--cc-text-3); font-size: 12.5px; }
 .cc-field p.datetime br { display: none; }
+.cc-field p.datetime .timezonewarning { grid-column: 1 / -1; margin: 0; }
 .cc-field p.datetime .datetimeshortcuts { grid-column: 2; margin: -2px 0 2px; }
 .datetimeshortcuts { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 12.5px; white-space: nowrap; color: transparent; }
 .datetimeshortcuts a, .datetimeshortcuts button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; height: 28px; min-width: 28px; padding: 0 7px; border-radius: 6px; color: var(--cc-text-2) !important; font-weight: 550; font-size: 12.5px; }
@@ -1604,6 +1605,7 @@ html.cc[data-layout="float"] { --cc-side-w: 272px; }
   html.cc .cc-side .cc-side-btn span { display: inline !important; }
   html.cc .cc-brand .cc-side-close, html.cc .cc-top .cc-burger { display: inline-grid; }
   html.cc .cc-side-collapse { display: none; }
+  html.cc:not(.cc-side-open) .cc-side { box-shadow: none !important; }
   html.cc.cc-side-open .cc-side { transform: none; }
   .cc-scrim { position: fixed; inset: 0; z-index: 39; background: var(--cc-backdrop); opacity: 0; pointer-events: none; transition: opacity .2s; }
   html.cc.cc-side-open .cc-scrim { opacity: 1; pointer-events: auto; }

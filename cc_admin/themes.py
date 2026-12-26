@@ -62,6 +62,7 @@ BUILTIN = [
     Theme("classic", "Classic", "A desktop from 1995", "sidebar", ("light",), ("#008080", "#c0c0c0", "#000080", "#000000")),
     Theme("volt", "Volt", "Smoked glass, muted tiles, lime", "sidebar", ("dark",), ("#1a1918", "#2a2926", "#c6f24e", "#f3f2ec")),
     Theme("cc", "CC", "Ink and ice blue, the qiyas.cc look", "sidebar", ("dark", "light"), ("#0c1014", "#12181e", "#8fb4cc", "#edf1f3")),
+    Theme("orchid", "Orchid", "Violet gradients on soft white cards", "sidebar", ("light", "dark"), ("#f6f8fc", "#ffffff", "#7c2bd9", "#111b3a")),
 ]
 
 
@@ -203,6 +204,7 @@ BUNDLED_FONTS = {
     "IBM Plex Sans": SANS,
     "Nunito": SANS,
     "Archivo": SANS,
+    "Montserrat": SANS,
     "Space Grotesk": SANS,
     "Source Serif 4": SERIF,
     "Fraunces": SERIF,
@@ -212,7 +214,7 @@ BUNDLED_FONTS = {
     "Space Mono": MONO,
 }
 
-USER_FONTS = ["Geist", "Manrope", "DM Sans", "Figtree", "Plus Jakarta Sans", "IBM Plex Sans", "Nunito", "Archivo", "Space Grotesk", "Source Serif 4", "JetBrains Mono", "system"]
+USER_FONTS = ["Geist", "Manrope", "DM Sans", "Figtree", "Plus Jakarta Sans", "IBM Plex Sans", "Nunito", "Archivo", "Montserrat", "Space Grotesk", "Source Serif 4", "JetBrains Mono", "system"]
 RADII = {"sharp": "0px", "soft": "6px", "default": None, "round": "16px"}
 SIZES = ("13", "14", "15", "16", "17")
 

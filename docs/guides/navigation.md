@@ -42,6 +42,36 @@ CC_ADMIN = {
 `navigation`
 : Your own groups, described below.
 
+`app_groups`
+: Apps to merge under one heading, described in [Merging apps](#merging-apps).
+
+## Merging apps
+
+When many small apps each bring their own heading, the menu gets long. `app_groups` puts them under one:
+
+```python
+CC_ADMIN = {
+    "SIDEBAR": {
+        "app_groups": [
+            {
+                "title": "Channels",
+                "icon": "send",
+                "apps": ["amazon", "ebay", "etsy"],
+                "compact": True,
+                "collapsed": True,
+            },
+        ],
+    },
+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `apps` | App labels, in the order they should appear. |
+| `compact` | One row per app instead of one per model. The models of the app become tabs at the top of its pages. Default `False`. |
+| `collapsed` | Start folded. The group opens on its own when one of its pages is shown, and each user's choice is remembered. Default `False`. |
+| `title`, `icon`, `permission`, `key` | The same as for your own groups. |
+
 ## Your own groups
 
 ```python

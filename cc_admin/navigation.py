@@ -96,7 +96,8 @@ def _mark_active(groups, path):
             url = item.get("url") or ""
             if not url or url.startswith(("http", "#")):
                 continue
-            if path == url or (url != "/" and path.startswith(url) and url.count("/") > 2):
+            within = any(path.startswith(root) for root in item.get("roots", ()))
+            if path == url or within or (url != "/" and path.startswith(url) and url.count("/") > 2):
                 if best is None or len(url) > len(best.get("url", "")):
                     best = item
     if best:
@@ -104,6 +105,72 @@ def _mark_active(groups, path):
         for group in groups:
             if best in group["items"]:
                 group["active"] = True
+
+
+def _model_item(app, model, url):
+    return {
+        "title": capfirst(model.get("name", "")),
+        "icon": model_icon(app["app_label"], model.get("object_name", "")),
+        "url": url,
+        "add_url": model.get("add_url"),
+        "model": f"{app['app_label']}.{model.get('object_name', '').lower()}",
+        "badge": None,
+    }
+
+
+def _app_item(app, models):
+    icons = conf.get("SIDEBAR").get("icons") or {}
+    return {
+        "title": app.get("name", ""),
+        "icon": icons.get(app["app_label"]) or "globe",
+        "url": models[0][1],
+        "roots": [url for _, url in models],
+        "badge": None,
+    }
+
+
+def app_groups(request):
+    found = []
+    for spec in conf.get("SIDEBAR").get("app_groups") or []:
+        spec = conf.evaluate(spec, request)
+        if spec and spec.get("apps"):
+            found.append(spec)
+    return found
+
+
+def _merged(request, apps, seen):
+    groups = []
+    taken = set()
+    by_label = {app["app_label"]: app for app in apps}
+    for spec in app_groups(request):
+        labels = [label for label in spec["apps"] if label in by_label]
+        taken.update(labels)
+        if not _allowed(spec, request):
+            continue
+        items = []
+        for label in labels:
+            app = by_label[label]
+            models = [(m, m.get("admin_url") or m.get("add_url")) for m in app.get("models", [])]
+            models = [(m, url) for m, url in models if url and url not in seen]
+            if not models:
+                continue
+            if spec.get("compact"):
+                items.append(_app_item(app, models))
+            else:
+                items.extend(_model_item(app, m, url) for m, url in models)
+        if items:
+            title = spec.get("title", "")
+            groups.append(
+                {
+                    "title": title,
+                    "icon": spec.get("icon") or "layers",
+                    "collapsible": True,
+                    "collapsed": bool(spec.get("collapsed")),
+                    "items": items,
+                    "key": spec.get("key") or (title or "apps").lower().replace(" ", "-"),
+                }
+            )
+    return groups, taken
 
 
 def build(request, context=None):
@@ -141,22 +208,17 @@ def build(request, context=None):
             )
     if sidebar.get("show_all_applications"):
         seen = {item["url"] for group in groups for item in group["items"]}
-        for app in available_apps(request, context):
+        apps = available_apps(request, context)
+        merged, taken = _merged(request, apps, seen)
+        groups.extend(merged)
+        for app in apps:
+            if app["app_label"] in taken:
+                continue
             items = []
             for model in app.get("models", []):
                 url = model.get("admin_url") or model.get("add_url")
-                if not url or url in seen:
-                    continue
-                items.append(
-                    {
-                        "title": capfirst(model.get("name", "")),
-                        "icon": model_icon(app["app_label"], model.get("object_name", "")),
-                        "url": url,
-                        "add_url": model.get("add_url"),
-                        "model": f"{app['app_label']}.{model.get('object_name', '').lower()}",
-                        "badge": None,
-                    }
-                )
+                if url and url not in seen:
+                    items.append(_model_item(app, model, url))
             if items:
                 groups.append(
                     {
@@ -221,7 +283,27 @@ def tabs(request, opts=None):
                 if t["url"].split("?")[0] == request.path and "?" not in t["url"]:
                     t["active"] = True
         break
-    return found
+    return found or _compact_tabs(request, opts)
+
+
+def _compact_tabs(request, opts):
+    if opts is None or not any(spec.get("compact") and opts.app_label in spec["apps"] for spec in app_groups(request)):
+        return []
+    app = next((a for a in available_apps(request) if a["app_label"] == opts.app_label), None)
+    models = [m for m in (app or {}).get("models", []) if m.get("admin_url")]
+    if len(models) < 2:
+        return []
+    return [
+        {
+            "title": capfirst(m.get("name", "")),
+            "icon": None,
+            "url": m["admin_url"],
+            "badge": None,
+            "badge_key": "",
+            "active": m.get("object_name", "").lower() == opts.model_name,
+        }
+        for m in models
+    ]
 
 
 def badges(request):

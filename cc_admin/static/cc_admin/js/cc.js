@@ -211,7 +211,11 @@
 
   var collapsedGroups = store.get("groups", {});
   $$(".cc-nav-group[data-group]").forEach(function (g) {
-    if (collapsedGroups[g.dataset.group] && !g.classList.contains("is-active")) g.classList.add("is-collapsed");
+    var kept = collapsedGroups[g.dataset.group];
+    var folded = (kept === undefined ? g.hasAttribute("data-folded") : kept) && !g.classList.contains("is-active");
+    g.classList.toggle("is-collapsed", folded);
+    var head = $("[data-group-toggle]", g);
+    if (head) head.setAttribute("aria-expanded", folded ? "false" : "true");
   });
   on(document, "click", function (e) {
     var t = e.target.closest("[data-group-toggle]");

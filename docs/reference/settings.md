@@ -128,6 +128,7 @@ A key that names a built in theme changes it. Any other key creates a new theme 
 | `show_all_applications` | `True` | List all apps after your own groups. |
 | `pinned` | `True` | Allow pinning models. |
 | `icons` | `{}` | Icons for `"app.model"` and `"app"` keys. |
+| `app_groups` | `[]` | Apps merged under one heading. Each group: `title`, `icon`, `apps`, `compact`, `collapsed`, `permission`, `key`. |
 | `navigation` | `[]` | Your groups. Each group: `title`, `icon`, `items`, `collapsible`, `permission`, `key`. Each item: `title`, `icon`, `link`, `badge`, `badge_variant`, `permission`, `active`. Groups may be callables. |
 
 ### TABS

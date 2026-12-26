@@ -68,6 +68,7 @@ SIDEBAR_DEFAULTS = {
     "show_all_applications": True,
     "pinned": True,
     "navigation": [],
+    "app_groups": [],
 }
 
 PALETTE_DEFAULTS = {

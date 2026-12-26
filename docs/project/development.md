@@ -60,7 +60,7 @@ Sign in as `admin` / `admin`. See [A shop admin](../examples/shop-admin.md) for 
 
 ## Themes
 
-The fifteen themes are defined in `scripts/build_themes.py`, which writes `cc_admin/static/cc_admin/css/themes.css`. Edit the script, not the CSS file, and build again:
+The seventeen themes are defined in `scripts/build_themes.py`, which writes `cc_admin/static/cc_admin/css/themes.css`. Edit the script, not the CSS file, and build again:
 
 ```bash
 python scripts/build_themes.py

@@ -37,8 +37,8 @@
       </div>
     {% endif %}
     {% for group in cc.nav %}
-      <div class="cc-nav-group{% if group.active %} is-active{% endif %}" data-group="{{ group.key }}">
-        {% if group.title %}<button type="button" class="cc-nav-title" data-group-toggle aria-expanded="true"{% if not group.collapsible %} data-static{% endif %}>{% icon group.icon %}<span>{{ group.title }}</span>{% icon "chevron-down" "cc-caret" %}</button>{% endif %}
+      <div class="cc-nav-group{% if group.active %} is-active{% elif group.collapsed %} is-collapsed{% endif %}" data-group="{{ group.key }}"{% if group.collapsed %} data-folded{% endif %}>
+        {% if group.title %}<button type="button" class="cc-nav-title" data-group-toggle aria-expanded="{% if group.collapsed and not group.active %}false{% else %}true{% endif %}"{% if not group.collapsible %} data-static{% endif %}>{% icon group.icon %}<span>{{ group.title }}</span>{% icon "chevron-down" "cc-caret" %}</button>{% endif %}
         <ul>
           {% for item in group.items %}
             <li>

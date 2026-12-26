@@ -1,8 +1,8 @@
 # Themes
 
-django-cc-admin ships sixteen themes. They are more than colour swaps: each one has its own layout, type and shape, and most come in a light and a dark version. You choose the default for the site. Every user can then pick their own from the appearance panel, unless you turn the switcher off.
+django-cc-admin ships seventeen themes. They are more than colour swaps: each one has its own layout, type and shape, and most come in a light and a dark version. You choose the default for the site. Every user can then pick their own from the appearance panel, unless you turn the switcher off.
 
-## The sixteen themes
+## The seventeen themes
 
 | Key | Name | Layout | Modes | Character |
 | --- | --- | --- | --- | --- |
@@ -22,6 +22,7 @@ django-cc-admin ships sixteen themes. They are more than colour swaps: each one 
 | `classic` | Classic | sidebar | light | A desktop from 1995. |
 | `volt` | Volt | sidebar | dark | Smoked glass over a warm dark backdrop, muted blue, olive and rust tiles, lime buttons, underlined titles and soft blur when a page opens. |
 | `cc` | CC | sidebar | dark, light | Ink and ice blue, the look of qiyas.cc. |
+| `orchid` | Orchid | sidebar | light, dark | White cards on soft grey, violet to pink gradient buttons, tall menu rows and Montserrat. |
 
 The four layouts are:
 
@@ -210,7 +211,7 @@ The value is one of `"sidebar"`, `"topbar"`, `"rail"` or `"float"`. Leave it at 
 
 ## Hiding and ordering themes
 
-Fifteen choices can be too many. Remove the ones you do not want and set the order of the rest:
+Seventeen choices can be too many. Remove the ones you do not want and set the order of the rest:
 
 ```python
 CC_ADMIN = {
